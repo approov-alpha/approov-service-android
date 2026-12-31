@@ -128,10 +128,10 @@ jacocoTestCoverageVerification {
     }
 }
 
-// Published to Maven Central (no Gradle Plugin Portal) as io.approov:service.android-gradle-plugin.
+// Published to maven.approov.io (no Gradle Plugin Portal) as io.approov:service.android-gradle-plugin.
 // java-gradle-plugin + maven-publish also publish the plugin marker
 // io.approov.gradle:io.approov.gradle.gradle.plugin, which lets
-// plugins { id 'io.approov.gradle' } resolve from mavenCentral() in pluginManagement.
+// plugins { id 'io.approov.gradle' } resolve from that repository in pluginManagement.
 publishing {
     publications {
         pluginMaven(MavenPublication) {

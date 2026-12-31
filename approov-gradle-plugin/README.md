@@ -12,11 +12,30 @@ The plugin is an optional front end for [`io.approov:service.android`](../README
 
 ## Applying the plugin
 
-Approov publishes the plugin to Maven Central, not to the Gradle Plugin Portal, as `io.approov:service.android-gradle-plugin`. So `mavenCentral()` in `pluginManagement` is sufficient:
+Approov publishes the plugin to the Approov Maven repository as `io.approov:service.android-gradle-plugin`. It is not on Maven Central or the Gradle Plugin Portal. Add the Approov repository to `pluginManagement` for the plugin. Add it to your repositories for the library and the Approov SDK:
 
 ```gradle
 // settings.gradle
-pluginManagement { repositories { mavenCentral(); google() } }
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url = uri("https://maven.approov.io")
+            content { includeGroupByRegex("io\\.approov.*") }
+        }
+    }
+}
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url = uri("https://maven.approov.io")
+            content { includeGroupByRegex("io\\.approov.*") }
+        }
+    }
+}
 
 // app build.gradle: plugins {} form
 plugins {
@@ -31,8 +50,20 @@ The `buildscript` form, for example in a project that React Native or Expo gener
 ```gradle
 // android/build.gradle
 buildscript {
-    repositories { mavenCentral(); google() }
+    repositories {
+        mavenCentral()
+        google()
+        maven { url = uri("https://maven.approov.io") }
+    }
     dependencies { classpath 'io.approov:service.android-gradle-plugin:3.7.0' }
+}
+allprojects {
+    repositories {
+        maven {
+            url = uri("https://maven.approov.io")
+            content { includeGroup("io.approov") }
+        }
+    }
 }
 
 // android/app/build.gradle

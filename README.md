@@ -2,7 +2,7 @@
 
 ![Java](https://img.shields.io/badge/Java-8%2B-007396?logo=openjdk&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-minSdk%2023-3DDC84?logo=android&logoColor=white)
-![Maven Central](https://img.shields.io/maven-central/v/io.approov/service.android?logo=apachemaven&logoColor=white&label=Maven%20Central)
+![Maven](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fmaven.approov.io%2Fio%2Fapproov%2Fservice.android%2Fmaven-metadata.xml&logo=apachemaven&logoColor=white&label=Maven)
 ![Approov SDK](https://img.shields.io/badge/Approov%20SDK-3.7.0-0a7bbb)
 ![Message Signing](https://img.shields.io/badge/Message%20Signing-RFC%209421-1f6feb)
 
@@ -31,7 +31,23 @@ Optional features are in [ADVANCED.md](ADVANCED.md). Every public class and meth
 
 ## ADDING THE DEPENDENCY
 
-Make sure that `mavenCentral()` is in your repositories. Then add the package to the dependencies of your app module:
+The package and the Approov SDK are in the Approov Maven repository, not on Maven Central. Add the Approov repository to the `settings.gradle` file of your project. Keep `mavenCentral()` for the other dependencies:
+
+```groovy
+// settings.gradle
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url = uri("https://maven.approov.io")
+            content { includeGroup("io.approov") }
+        }
+    }
+}
+```
+
+Then add the package to the dependencies of your app module:
 
 ```groovy
 dependencies {
@@ -70,12 +86,20 @@ Volley, gRPC and Cronet come from your app, at the versions it declares.
 
 The optional Gradle plugin `io.approov.gradle` protects the clients that your code builds, with no source changes, and the Cronet engines of react-native-nitro-fetch.
 
-The plugin is on Maven Central, not on the Gradle Plugin Portal. Add `mavenCentral()` to `pluginManagement`, and apply the plugin after `com.android.application`:
+The plugin is also in the Approov Maven repository. It is not on Maven Central or the Gradle Plugin Portal. Add the Approov repository to `pluginManagement`, and apply the plugin after `com.android.application`:
 
 ```groovy
 // settings.gradle
 pluginManagement {
-    repositories { mavenCentral(); google(); gradlePluginPortal() }
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven {
+            url = uri("https://maven.approov.io")
+            content { includeGroupByRegex("io\\.approov.*") }
+        }
+    }
 }
 
 // app/build.gradle

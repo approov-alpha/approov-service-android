@@ -10,7 +10,7 @@ group = 'io.approov'
 version = project.findProperty('approovServiceVersion') ?: '0.0.0-dev'
 
 repositories {
-    mavenCentral()
+    mavenCentral { content { excludeGroupByRegex 'io\\.approov(\\..+)?' } }
     google()
 }
 
